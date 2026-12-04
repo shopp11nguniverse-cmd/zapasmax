@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZapasMAX · Zapatillas deportivas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#e10600;--negro:#0d0d0d;--gris:#1a1a1a;--claro:#f5f5f5;--texto:#ededed;--suave:#a3a3a3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--negro);color:var(--texto);line-height:1.6;padding-bottom:70px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;text-transform:uppercase}
+.contenedor{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid #222}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca svg{width:56px;height:36px;flex-shrink:0}
+.marca-nombre{font-family:'Anton',Impact,sans-serif;font-size:26px;letter-spacing:1px}
+.marca-nombre span{color:var(--rojo)}
+.menu{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
+.menu a{position:relative;padding:6px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--rojo);transition:width .25s}
+.menu a:hover::after{width:100%}
+.acciones-nav{display:flex;align-items:center;gap:10px}
+.carrito{background:none;border:2px solid #333;color:var(--texto);border-radius:999px;padding:8px 16px;font:600 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.carrito:hover{border-color:var(--rojo)}
+.carrito b{background:var(--rojo);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+.carrito.salto{animation:salto .4s}
+@keyframes salto{50%{transform:scale(1.15)}}
+.hamburguesa{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+/* Botones */
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.5px;transition:transform .15s,background .2s,color .2s;cursor:pointer;border:2px solid var(--rojo);font-family:'Inter',sans-serif}
+.btn:hover{transform:translateY(-2px)}
+.btn-rojo{background:var(--rojo);color:#fff}
+.btn-rojo:hover{background:#fff;color:var(--negro);border-color:#fff}
+.btn-borde{background:transparent;color:#fff;border-color:#fff}
+.btn-borde:hover{background:#fff;color:var(--negro)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* Inicio */
+#inicio{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.5)}
+.hero-degradado{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.85) 0%,rgba(13,13,13,.3) 60%,transparent 100%)}
+.hero-texto{position:relative;z-index:2;max-width:640px}
+.etiqueta{display:inline-block;background:var(--rojo);color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:2px;padding:6px 14px;margin-bottom:22px}
+#inicio h1{font-size:clamp(48px,8vw,96px);margin-bottom:20px}
+#inicio h1 em{font-style:normal;color:var(--rojo)}
+#inicio p{font-size:18px;color:#ddd;max-width:520px;margin-bottom:34px}
+.botones{display:flex;gap:14px;flex-wrap:wrap}
+.ventajas{background:var(--rojo);color:#fff}
+.ventajas .contenedor{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:22px;padding-bottom:22px;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:1px;text-align:center}
+
+/* Secciones */
+section.bloque{padding:100px 0}
+.titulo-sec{text-align:center;margin-bottom:56px}
+.titulo-sec small{display:block;color:var(--rojo);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+.titulo-sec h2{font-size:clamp(36px,5vw,56px)}
+.titulo-sec p{color:var(--suave);max-width:600px;margin:14px auto 0}
+
+/* Quiénes somos */
+#nosotros{background:var(--claro);color:var(--negro)}
+#nosotros .titulo-sec p{color:#555}
+.nosotros-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.nosotros-marco{overflow:hidden;border-radius:8px;border:4px solid var(--rojo);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.nosotros-marco img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.nosotros-texto h3{font-size:34px;margin-bottom:18px}
+.nosotros-texto p{margin-bottom:16px;color:#333}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.valor{background:var(--negro);color:#fff;padding:20px;border-radius:6px;border-top:4px solid var(--rojo)}
+.valor strong{display:block;font-family:'Anton',Impact,sans-serif;font-size:30px;color:var(--rojo);font-weight:400}
+.valor span{font-size:13px;color:#ccc}
+
+/* Catálogo */
+.filtros{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-26px 0 40px}
+.filtros button{background:transparent;border:2px solid #333;color:#fff;border-radius:999px;padding:8px 18px;font:600 14px 'Inter',sans-serif;cursor:pointer}
+.filtros button:hover{border-color:#fff}
+.filtros button.sel{background:var(--rojo);border-color:var(--rojo)}
+.productos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+.producto{background:var(--gris);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.producto:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(225,6,0,.18)}
+.producto-img{aspect-ratio:1/1;background:#111;overflow:hidden}
+.producto-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.producto:hover .producto-img img{transform:scale(1.06)}
+.producto-info{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.producto-info h3{font-size:24px}
+.producto-info h3::after{content:" →";color:var(--rojo);opacity:0;transition:opacity .2s}
+.producto:hover .producto-info h3::after{opacity:1}
+.producto-info p{color:var(--suave);font-size:14px;flex:1}
+.producto-pie{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.precio{font-family:'Anton',Impact,sans-serif;font-size:26px;color:var(--rojo)}
+.anadir{background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 13px 'Inter',sans-serif;text-transform:uppercase;cursor:pointer}
+.anadir:hover{background:#fff;color:var(--negro)}
+.chapa{position:absolute;top:14px;left:14px;background:var(--rojo);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;text-transform:uppercase;letter-spacing:1px;z-index:2}
+.chapa:empty{display:none}
+.oculto{display:none!important}
+
+/* Ficha */
+#ficha{display:none;position:fixed;inset:0;z-index:1001;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px}
+#ficha.abierta{display:flex}
+.ficha-caja{position:relative;background:var(--gris);border-radius:12px;max-width:1000px;width:100%;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden;border-top:5px solid var(--rojo);max-height:calc(100vh - 32px)}
+.ficha-galeria{background:#111;display:flex;flex-direction:column}
+.ficha-galeria>img{width:100%;flex:1;object-fit:cover;min-height:340px;max-height:560px}
+.miniaturas{display:flex;gap:8px;padding:10px;background:#0a0a0a;overflow-x:auto}
+.miniaturas:empty{display:none}
+.miniaturas img{width:70px;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.55;border:2px solid transparent;flex-shrink:0}
+.miniaturas img:hover{opacity:1}
+.miniaturas img.sel{opacity:1;border-color:var(--rojo)}
+.ficha-info{padding:34px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.ficha-info h3{font-size:40px}
+.ficha-precio{font-family:'Anton',Impact,sans-serif;font-size:34px;color:var(--rojo)}
+.ficha-desc{color:#ddd;font-weight:500}
+.ficha-detalle{color:var(--suave);font-size:15px}
+.ficha-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.ficha-lista li{background:#111;border-left:3px solid var(--rojo);padding:8px 10px;border-radius:4px}
+.chapa-ficha{align-self:flex-start;background:var(--rojo);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;text-transform:uppercase;letter-spacing:1px}
+.chapa-ficha:empty{display:none}
+.tit-peq{font-weight:700;font-size:14px;margin-top:6px;text-transform:uppercase;letter-spacing:1px}
+.tallas{display:flex;flex-wrap:wrap;gap:8px}
+.tallas button{width:46px;height:40px;border-radius:6px;border:2px solid #333;background:transparent;color:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer}
+.tallas button:hover{border-color:#fff}
+.tallas button.sel{background:var(--rojo);border-color:var(--rojo)}
+.tallas.error button{border-color:#ffd400}
+.aviso-talla{color:#ffd400;font-size:13px;display:none}
+.tallas.error+.aviso-talla{display:block}
+.ficha-compra{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.cantidad{display:flex;align-items:center;border:2px solid #333;border-radius:999px;overflow:hidden}
+.cantidad button{background:none;border:0;color:#fff;width:40px;height:44px;font-size:20px;cursor:pointer}
+.cantidad span{min-width:28px;text-align:center;font-weight:700}
+.cerrar{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#000;color:#fff;font-size:16px;cursor:pointer}
+.cerrar:hover{background:var(--rojo)}
+.ficha-aviso{display:none;color:#ffd400;font-size:13px}
+body.editando .ficha-aviso{display:block}
+body.editando #ficha [contenteditable]{outline:2px dashed rgba(225,6,0,.6);outline-offset:3px}
+
+/* Carrito lateral */
+#carro{position:fixed;inset:0;z-index:1002;pointer-events:none}
+#carro .fondo{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+#carro aside{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--gris);border-left:4px solid var(--rojo);transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+#carro.abierto{pointer-events:auto}
+#carro.abierto .fondo{opacity:1}
+#carro.abierto aside{transform:none}
+.carro-cab{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #2a2a2a}
+.carro-cab h3{font-size:28px}
+.carro-cab .cerrar{position:static}
+#carro-lista{flex:1;overflow:auto;padding:12px 22px;list-style:none}
+.linea{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #2a2a2a}
+.linea img{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#111}
+.linea strong{display:block;font-size:14px}
+.linea small{color:var(--suave)}
+.linea .mini-cant{display:flex;align-items:center;gap:8px;margin-top:4px}
+.linea .mini-cant button{width:26px;height:26px;border-radius:50%;border:1px solid #444;background:none;color:#fff;cursor:pointer}
+.linea .lin-precio{text-align:right;font-weight:700}
+.linea .quitar{display:block;margin-left:auto;background:none;border:0;color:var(--suave);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:4px}
+.carro-vacio{text-align:center;color:var(--suave);padding:50px 10px}
+.carro-pie{padding:20px 22px;border-top:1px solid #2a2a2a;display:grid;gap:10px}
+.fila-total{display:flex;justify-content:space-between;font-size:14px;color:var(--suave)}
+.fila-total.grande{font-size:20px;color:#fff;font-weight:700}
+.carro-pie .btn{width:100%;text-align:center}
+
+/* Pago */
+#pago{display:none;position:fixed;inset:0;z-index:1003;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px}
+#pago.abierto{display:flex}
+.pago-caja{position:relative;background:#fff;color:#111;border-radius:12px;width:100%;max-width:460px;padding:30px;max-height:calc(100vh - 32px);overflow:auto;border-top:5px solid var(--rojo)}
+.pago-caja h3{font-size:30px;margin-bottom:6px}
+.demo{background:#fff4d6;color:#7a5600;border-radius:6px;padding:10px 12px;font-size:13px;margin:10px 0 18px}
+.pago-caja form{display:grid;gap:14px}
+.pago-caja label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.pago-caja input{font:inherit;padding:12px 14px;border:2px solid #ddd;border-radius:6px;outline:none}
+.pago-caja input:focus{border-color:var(--rojo)}
+.pago-caja input.mal{border-color:#d33}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.resumen-pago{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding-top:6px;border-top:1px solid #eee}
+.pago-caja .cerrar{background:#eee;color:#111}
+.ok-pago{text-align:center;display:none}
+.ok-pago .tick{width:80px;height:80px;border-radius:50%;background:#1f8f4a;color:#fff;font-size:44px;display:grid;place-items:center;margin:10px auto 16px}
+.ok-pago p{color:#444;margin:8px 0}
+.procesando{display:none;text-align:center;padding:30px 0}
+.spinner{width:46px;height:46px;border:5px solid #eee;border-top-color:var(--rojo);border-radius:50%;animation:gira 1s linear infinite;margin:0 auto 14px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Blog */
+#blog{background:#111}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.post{background:var(--gris);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.post:hover{transform:translateY(-6px)}
+.post-img{aspect-ratio:16/10;overflow:hidden;background:#000}
+.post-img img{width:100%;height:100%;object-fit:cover}
+.post-info{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post-tag{align-self:flex-start;color:var(--rojo);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.post-info h3{font-size:24px}
+.post-info p{color:var(--suave);font-size:14px;flex:1}
+.post-link{font-weight:700;color:#fff;border-bottom:2px solid var(--rojo);align-self:flex-start;padding-bottom:2px}
+.post-link:hover{color:var(--rojo)}
+
+/* Contacto */
+#contacto{background:linear-gradient(135deg,var(--negro) 55%,var(--rojo) 55%)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.contacto-datos small{color:var(--rojo);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:13px}
+.contacto-datos h3{font-size:34px;margin-bottom:18px}
+.contacto-datos p{color:#ccc;margin-bottom:24px}
+.dato{display:flex;gap:14px;align-items:center;margin-bottom:16px;font-weight:600}
+.dato i{width:42px;height:42px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-style:normal;flex-shrink:0}
+form.formulario{background:#fff;color:var(--negro);padding:34px;border-radius:8px;display:grid;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.formulario label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.formulario input,.formulario textarea{font:inherit;padding:12px 14px;border:2px solid #ddd;border-radius:6px;outline:none}
+.formulario input:focus,.formulario textarea:focus{border-color:var(--rojo)}
+.formulario textarea{min-height:120px;resize:vertical}
+.aviso-ok{display:none;background:#e8f7ec;color:#14632f;padding:12px;border-radius:6px;font-weight:600}
+footer{background:#000;padding:36px 0;text-align:center;color:#777;font-size:14px;border-top:3px solid var(--rojo)}
+footer .marca{justify-content:center;margin-bottom:10px}
+
+/* Aviso flotante */
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#fff;color:#111;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:all .25s;z-index:1100}
+#toast.ver{opacity:1;transform:translate(-50%,0)}
+
+/* Barra de edición */
+#barra-edicion{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#111;border-top:3px solid var(--rojo);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;font:500 14px 'Inter',sans-serif;color:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+#barra-edicion .titulo-barra{font-weight:700;margin-right:auto}
+#barra-edicion button{font:600 13px 'Inter',sans-serif;border:0;border-radius:6px;padding:9px 14px;cursor:pointer;background:#2a2a2a;color:#fff}
+#barra-edicion button:hover{background:#3a3a3a}
+#barra-edicion button.principal{background:var(--rojo)}
+#barra-edicion label{display:flex;align-items:center;gap:6px;font-size:13px}
+#barra-edicion input[type=color]{width:34px;height:30px;border:0;background:none;cursor:pointer}
+#btn-modo.activo{background:#1f8f4a}
+body.editando [data-edit]{outline:2px dashed rgba(225,6,0,.6);outline-offset:3px;cursor:text;border-radius:2px}
+body.editando [data-edit]:focus{outline:2px solid #fff;background:rgba(225,6,0,.12)}
+body.editando img[data-img]{cursor:pointer;outline:3px dashed #ffd400;outline-offset:-3px}
+body.editando .producto{cursor:default}
+body.editando .producto-info h3::after{display:none}
+.borrar-producto,.ficha-btn{display:none;position:absolute;top:10px;z-index:3;background:#000;color:#fff;border:2px solid var(--rojo);cursor:pointer;font-weight:700}
+.borrar-producto{right:10px;border-radius:50%;width:32px;height:32px}
+.ficha-btn{right:50px;border-radius:999px;height:32px;padding:0 12px;font:600 12px 'Inter',sans-serif}
+body.editando .borrar-producto,body.editando .ficha-btn{display:block}
+
+/* Ventana imagen */
+#ventana-img{display:none;position:fixed;inset:0;z-index:1004;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px}
+#ventana-img.abierta{display:flex}
+.ventana{background:#fff;color:#111;border-radius:10px;padding:26px;width:100%;max-width:460px;display:grid;gap:14px}
+.ventana input[type=url]{font:inherit;padding:10px;border:2px solid #ddd;border-radius:6px}
+.ventana small{color:#666}
+.ventana .fila{display:flex;gap:10px;justify-content:flex-end}
+.ventana button{font:600 14px 'Inter',sans-serif;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
+.ventana .ok{background:var(--rojo);color:#fff}
+.ventana .cancelar{background:#eee}
+.encuadre{display:grid;grid-template-columns:repeat(3,38px);gap:6px}
+.ventana .encuadre button{padding:0;height:38px;background:#eee;font-size:16px}
+.ventana .encuadre button.sel{background:var(--rojo);color:#fff}
+
+/* Móvil */
+@media (max-width:900px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--negro);padding:20px;gap:16px;border-bottom:2px solid var(--rojo)}
+  .menu.abierto{display:flex}
+  .hamburguesa{display:block}
+  .carrito{padding:7px 12px}
+  .carrito .txt{display:none}
+  .nosotros-grid,.contacto-grid{grid-template-columns:1fr}
+  .ventajas .contenedor{grid-template-columns:1fr;gap:8px}
+  #contacto{background:var(--negro)}
+  section.bloque{padding:70px 0}
+  .blog-grid{grid-template-columns:1fr}
+  .ficha-caja{grid-template-columns:1fr;overflow:auto}
+  .ficha-galeria>img{min-height:240px;max-height:320px}
+  .ficha-info{padding:24px;overflow:visible}
+  .ficha-info h3{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor nav">
+    <a href="#inicio" class="marca" aria-label="ZapasMAX inicio">
+      <svg viewBox="0 0 70 44" aria-hidden="true">
+        <g stroke="#e10600" stroke-width="2.4" stroke-linecap="round"><line x1="1" y1="20" x2="9" y2="20"/><line x1="3" y1="26" x2="11" y2="26"/><line x1="5" y1="32" x2="12" y2="32"/></g>
+        <path d="M14 34 C14 26 17 21 23 19 L31 10 C33 7.5 36.5 7.5 38 11 L40 16 C46 20 57 22.5 63 26 C67 28.5 67 34 64 34 Z" fill="#e10600"/>
+        <path d="M23 29 C33 27 45 22.5 57 25.5" stroke="#0d0d0d" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <g stroke="#fff" stroke-width="1.6" stroke-linecap="round"><line x1="33" y1="13" x2="37" y2="15"/><line x1="31" y1="16" x2="36" y2="18.5"/><line x1="29" y1="19" x2="34" y2="21.5"/></g>
+        <path d="M12 34 H66 a3 3 0 0 1 3 3 v1 a3 3 0 0 1-3 3 H15 a3 3 0 0 1-3-3 Z" fill="#fff"/>
+        <path d="M12 37.5 H69" stroke="#0d0d0d" stroke-width="1.6"/>
+      </svg>
+      <span class="marca-nombre">Zapas<span>MAX</span></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Quiénes somos</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="acciones-nav">
+      <button class="carrito" id="carrito">🛒 <span class="txt">Carrito</span> <b id="contador">0</b></button>
+      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<section id="inicio">
+  <img class="hero-img" data-img src="https://drive.google.com/thumbnail?id=1a9kGfvDwif7V3hmdihMn0H2uujPK5SC6&sz=w1920" alt="Zapatillas ZapasMAX">
+  <div class="hero-degradado"></div>
+  <div class="contenedor hero-texto">
+    <span class="etiqueta" data-edit>Nueva colección 2026</span>
+    <h1 data-edit>Corre más.<br><em>Llega MAX.</em></h1>
+    <p data-edit>Bienvenido a ZapasMAX, tu tienda de zapatillas deportivas. Modelos para correr, entrenar y vivir la calle, elegidos uno a uno para que des lo máximo en cada paso.</p>
+    <div class="botones">
+      <a href="#catalogo" class="btn btn-rojo" data-edit>Ver productos</a>
+      <a href="#nosotros" class="btn btn-borde" data-edit>Conócenos</a>
+    </div>
+  </div>
+</section>
+
+<div class="ventajas">
+  <div class="contenedor">
+    <span data-edit>🚚 Envío gratis desde 50 €</span>
+    <span data-edit>↩️ Devolución en 30 días</span>
+    <span data-edit>🔒 Pago 100 % seguro</span>
+  </div>
+</div>
+
+<section id="nosotros" class="bloque">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <small data-edit>Nuestra historia</small>
+      <h2 data-edit>Quiénes somos</h2>
+      <p data-edit>De un pequeño taller de barrio a la tienda de referencia para corredores y amantes de las sneakers.</p>
+    </div>
+    <div class="nosotros-grid">
+      <div class="nosotros-marco"><img data-img src="https://drive.google.com/thumbnail?id=1ZUhUR0g5iLb1Usz9NiszVX4n7sZCk6nE&sz=w1000" alt="Zapatillas de la tienda ZapasMAX"></div>
+      <div class="nosotros-texto">
+        <h3 data-edit>Nacimos corriendo</h3>
+        <p data-edit>ZapasMAX empezó en 2014, cuando Marcos y Lucía, dos amigos del club de atletismo del barrio, se cansaron de no encontrar zapatillas buenas a buen precio. Empezaron vendiendo a compañeros de entrenamiento desde un local de 20 metros, probando cada modelo ellos mismos antes de ponerlo a la venta.</p>
+        <p data-edit>Hoy seguimos con la misma regla: ninguna zapatilla entra en nuestro catálogo sin haber pasado kilómetros de prueba en pista, asfalto y montaña. Te asesoramos según tu pisada, tu deporte y tu estilo, para que aciertes a la primera.</p>
+        <div class="valores">
+          <div class="valor"><strong data-edit>+12</strong><span data-edit>años de experiencia</span></div>
+          <div class="valor"><strong data-edit>+40K</strong><span data-edit>clientes felices</span></div>
+          <div class="valor"><strong data-edit>100%</strong><span data-edit>modelos probados</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo" class="bloque">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <small data-edit>Tienda</small>
+      <h2 data-edit>Nuestro catálogo</h2>
+      <p data-edit>Rendimiento, comodidad y estilo. Pulsa en cualquier zapatilla para ver su ficha.</p>
+    </div>
+    <div class="filtros" id="filtros">
+      <button class="sel" data-filtro="">Todas</button>
+      <button data-filtro="MAX Force">Force</button>
+      <button data-filtro="Maison Lux">Maison Lux</button>
+      <button data-filtro="MAX Runner">Runner</button>
+    </div>
+    <div class="productos" id="productos">
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1lv_QCZ-GA2mYFLwt8s5t6vPYWBjEMSsV&sz=w1200|https://drive.google.com/thumbnail?id=1KTBi1VkPUNxP6An4le9POAIaGh7WYEa6&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>Top ventas</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1lv_QCZ-GA2mYFLwt8s5t6vPYWBjEMSsV&sz=w1200" alt="MAX Force Black"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Force Black</h3>
+          <p data-edit>Silueta clásica de baloncesto en negro total. Combina con todo y aguanta el día a día.</p>
+          <div class="producto-pie"><span class="precio" data-edit>119,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Corte bajo en piel sintética negra, suela de goma cosida y amortiguación en el talón. Un básico urbano que nunca falla.</p><ul data-edit class="det-lista"><li>Uso: urbano / lifestyle</li><li>Upper: piel sintética</li><li>Suela: goma cosida</li><li>Color: negro total</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=10nN2RxjenYgGRyXQIfe18i-68YdOMhQd&sz=w1200|https://drive.google.com/thumbnail?id=1gklL1nC8_tsXWlrtZZaN9w56aZX60G4e&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=10nN2RxjenYgGRyXQIfe18i-68YdOMhQd&sz=w1200" alt="MAX Force Sand"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Force Sand</h3>
+          <p data-edit>Tono arena cálido para looks neutros. La versión más versátil de la familia Force.</p>
+          <div class="producto-pie"><span class="precio" data-edit>124,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Acabado beige mate con detalles en tono crema. Plantilla acolchada y suela de goma con dibujo circular para girar con facilidad.</p><ul data-edit class="det-lista"><li>Uso: urbano / lifestyle</li><li>Upper: piel nobuk sintética</li><li>Suela: goma</li><li>Color: beige arena</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=14HDxo2_M1pgdt5V3ILoZVVjupT8A4zsU&sz=w1200|https://drive.google.com/thumbnail?id=1YsP1JZlju4DcZSfzRuUTKVU-23mERuta&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=14HDxo2_M1pgdt5V3ILoZVVjupT8A4zsU&sz=w1200" alt="MAX Force White"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Force White</h3>
+          <p data-edit>El blanco impoluto que todo armario necesita. Limpias, sencillas y siempre en tendencia.</p>
+          <div class="producto-pie"><span class="precio" data-edit>119,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Piel sintética blanca fácil de limpiar, perforaciones en la puntera para transpirar y suela gruesa con buen agarre.</p><ul data-edit class="det-lista"><li>Uso: urbano / lifestyle</li><li>Upper: piel sintética</li><li>Suela: goma</li><li>Color: blanco</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1ClU_zA-K2HgqgnV2g4z4gsJQbXYl7Pym&sz=w1200|https://drive.google.com/thumbnail?id=1fYu85iDwod2GfSVL-nltVQ5bmvUbDcz-&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>Nuevo</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1ClU_zA-K2HgqgnV2g4z4gsJQbXYl7Pym&sz=w1200" alt="MAX Force Ocean"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Force Ocean</h3>
+          <p data-edit>Un azul con carácter para quien quiere destacar sin perder el estilo clásico.</p>
+          <div class="producto-pie"><span class="precio" data-edit>129,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Paneles en azul intenso, cordones a juego y suela clara que resalta el color. Edición limitada de temporada.</p><ul data-edit class="det-lista"><li>Uso: urbano / lifestyle</li><li>Upper: piel sintética</li><li>Suela: goma</li><li>Color: azul</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1A1yi-ekX5iByVlnmsDZNirQlTB6mG0Qk&sz=w1200|https://drive.google.com/thumbnail?id=1uamDTnP1-QfK08ylSb8csPFdDhVO6QYe&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>Premium</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1A1yi-ekX5iByVlnmsDZNirQlTB6mG0Qk&sz=w1200" alt="Maison Lux Blanc"></div>
+        <div class="producto-info">
+          <h3 data-edit>Maison Lux Blanc</h3>
+          <p data-edit>Línea de lujo en blanco: diseño elegante y materiales de alta gama para ocasiones especiales.</p>
+          <div class="producto-pie"><span class="precio" data-edit>249,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Inspiración alta costura: lona técnica, logotipo en relieve y suela ligera. Pensada para combinar con looks de vestir.</p><ul data-edit class="det-lista"><li>Uso: lujo / casual</li><li>Upper: lona técnica premium</li><li>Suela: goma ligera</li><li>Color: blanco</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=10Tr1Gp8f7jKt93fThyLT6GWQwBhc3uRC&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=10Tr1Gp8f7jKt93fThyLT6GWQwBhc3uRC&sz=w1200" alt="Maison Lux Noir"></div>
+        <div class="producto-info">
+          <h3 data-edit>Maison Lux Noir</h3>
+          <p data-edit>La versión más sobria de la colección Maison: negro elegante de arriba abajo.</p>
+          <div class="producto-pie"><span class="precio" data-edit>249,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Acabado negro mate con detalles tono sobre tono. Plantilla de espuma viscoelástica para la máxima comodidad.</p><ul data-edit class="det-lista"><li>Uso: lujo / casual</li><li>Upper: lona técnica premium</li><li>Plantilla: viscoelástica</li><li>Color: negro</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1ZUhUR0g5iLb1Usz9NiszVX4n7sZCk6nE&sz=w1200|https://drive.google.com/thumbnail?id=1zTkV6RE0kppRMwmshWELW-j-huHRdBLR&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>Top ventas</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1ZUhUR0g5iLb1Usz9NiszVX4n7sZCk6nE&sz=w1200" alt="Maison Lux Panda"></div>
+        <div class="producto-info">
+          <h3 data-edit>Maison Lux Panda</h3>
+          <p data-edit>El contraste blanco y negro más buscado, con el toque de lujo de la línea Maison.</p>
+          <div class="producto-pie"><span class="precio" data-edit>259,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Combinación bicolor de alto contraste, costuras reforzadas y suela blanca. Una de las favoritas de nuestros clientes.</p><ul data-edit class="det-lista"><li>Uso: lujo / casual</li><li>Upper: lona y piel sintética</li><li>Suela: goma blanca</li><li>Color: blanco y negro</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=17Vp8gpwcQ0T10B5n89wJ6L-ThBgt1e9t&sz=w1200|https://drive.google.com/thumbnail?id=1Mx5YjT66XqFUSjQb3Avp0HhVf8s6UaGv&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>Nuevo</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=17Vp8gpwcQ0T10B5n89wJ6L-ThBgt1e9t&sz=w1200" alt="Maison Lux Azur"></div>
+        <div class="producto-info">
+          <h3 data-edit>Maison Lux Azur</h3>
+          <p data-edit>Azul profundo con acabados premium. Lujo con un punto atrevido.</p>
+          <div class="producto-pie"><span class="precio" data-edit>259,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Tejido técnico en azul, detalles en contraste y suela ligera. Edición especial de la colección Maison.</p><ul data-edit class="det-lista"><li>Uso: lujo / casual</li><li>Upper: tejido técnico premium</li><li>Suela: goma ligera</li><li>Color: azul</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1zLK7c-lVrJtXEyMMYWx1f9JQ7iy_tHwP&sz=w1200|https://drive.google.com/thumbnail?id=1EF732qh61aLu82i8gbBzi_0c6Sx5T0gZ&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1zLK7c-lVrJtXEyMMYWx1f9JQ7iy_tHwP&sz=w1200" alt="MAX Runner Shadow"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Runner Shadow</h3>
+          <p data-edit>Zapatilla de running en negro. Amortiguación reactiva para entrenar a diario.</p>
+          <div class="producto-pie"><span class="precio" data-edit>139,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Malla transpirable, mediasuela de espuma reactiva y suela de caucho resistente. Perfecta para tiradas medias y largas.</p><ul data-edit class="det-lista"><li>Uso: running asfalto</li><li>Drop: 8 mm</li><li>Peso: 260 g (talla 42)</li><li>Color: negro</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1V934eXuKSOCzLxygHBJTFXqikbZVvcxA&sz=w1200|https://drive.google.com/thumbnail?id=16Ly0repEUhpF--BMvv_YFSbrd8Y9hV67&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <span class="chapa" data-edit>-15%</span><div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1V934eXuKSOCzLxygHBJTFXqikbZVvcxA&sz=w1200" alt="MAX Runner Sunset"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Runner Sunset</h3>
+          <p data-edit>Azul y naranja para que te vean llegar. Ligera, rápida y con mucha energía.</p>
+          <div class="producto-pie"><span class="precio" data-edit>144,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Upper de malla ligera con refuerzos en naranja, espuma de alto retorno y diseño aerodinámico para ritmos rápidos.</p><ul data-edit class="det-lista"><li>Uso: running y series</li><li>Drop: 6 mm</li><li>Peso: 235 g (talla 42)</li><li>Color: azul y naranja</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1QSQWAu-iTGfetYe3byUcpLIinH0pQWjd&sz=w1200|https://drive.google.com/thumbnail?id=1ucj3dJYDn3w3Zguig2MUui3y0DDAxKML&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1QSQWAu-iTGfetYe3byUcpLIinH0pQWjd&sz=w1200" alt="MAX Runner Flame"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Runner Flame</h3>
+          <p data-edit>El rojo ZapasMAX hecho zapatilla. Comodidad y velocidad en cada zancada.</p>
+          <div class="producto-pie"><span class="precio" data-edit>139,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Malla técnica roja, talón estabilizador y amortiguación equilibrada. Nuestra runner más polivalente.</p><ul data-edit class="det-lista"><li>Uso: running asfalto</li><li>Drop: 8 mm</li><li>Peso: 255 g (talla 42)</li><li>Color: rojo</li></ul></div>
+      </article>
+      <article class="producto" data-galeria="https://drive.google.com/thumbnail?id=1C6Qg8O5QA5FUcIsnc_nfiia7ysU67tC2&sz=w1200|https://drive.google.com/thumbnail?id=1iGNNEifP5AqUDD0HZ_2dDee_gPbFu4jo&sz=w1200">
+        <button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>
+        <div class="producto-img"><img data-img src="https://drive.google.com/thumbnail?id=1C6Qg8O5QA5FUcIsnc_nfiia7ysU67tC2&sz=w1200" alt="MAX Runner Venom"></div>
+        <div class="producto-info">
+          <h3 data-edit>MAX Runner Venom</h3>
+          <p data-edit>Verde intenso para entrenamientos con actitud. Agarre extra y gran estabilidad.</p>
+          <div class="producto-pie"><span class="precio" data-edit>149,99 €</span><button class="anadir">Comprar</button></div>
+        </div>
+        <div class="producto-detalle" hidden><p data-edit class="det-texto">Suela con tacos de agarre multisuperficie, upper reforzado y espuma de doble densidad. Sirve para asfalto y caminos.</p><ul data-edit class="det-lista"><li>Uso: running mixto</li><li>Drop: 8 mm</li><li>Peso: 270 g (talla 42)</li><li>Color: verde</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="blog" class="bloque">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <small data-edit>Blog</small>
+      <h2 data-edit>Noticias y tendencias</h2>
+      <p data-edit>Lo último del mundo de las zapatillas: guías, lanzamientos y los creadores que marcan tendencia.</p>
+    </div>
+    <div class="blog-grid">
+      <article class="post">
+        <div class="post-img"><img data-img src="https://images.pexels.com/photos/13450843/pexels-photo-13450843.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Zapatillas de running"></div>
+        <div class="post-info">
+          <span class="post-tag" data-edit>Guía running</span>
+          <h3 data-edit>Las mejores zapatillas de running calidad-precio de 2026</h3>
+          <p data-edit>Una comparativa hecha por corredores reales con los modelos que más merecen la pena este año, según tu ritmo y tu presupuesto.</p>
+          <a class="post-link" href="https://www.correrjuntos.com/blog/mejores-zapatillas-running" target="_blank" rel="noopener" data-edit>Leer en CorrerJuntos →</a>
+        </div>
+      </article>
+      <article class="post">
+        <div class="post-img"><img data-img src="https://images.pexels.com/photos/15229823/pexels-photo-15229823.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lanzamientos de zapatillas"></div>
+        <div class="post-info">
+          <span class="post-tag" data-edit>Lanzamientos</span>
+          <h3 data-edit>Todas las zapatillas lanzadas para el Mundial 2026</h3>
+          <p data-edit>Las marcas se volcaron con ediciones especiales inspiradas en las selecciones. Un repaso a los modelos más llamativos del verano.</p>
+          <a class="post-link" href="https://www.sneakerfreaker.com/features/sneakers-releasing-fifa-world-cup-2026-round-up" target="_blank" rel="noopener" data-edit>Leer en Sneaker Freaker →</a>
+        </div>
+      </article>
+      <article class="post">
+        <div class="post-img"><img data-img src="https://images.pexels.com/photos/8117154/pexels-photo-8117154.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Influencers de sneakers"></div>
+        <div class="post-info">
+          <span class="post-tag" data-edit>Influencers</span>
+          <h3 data-edit>Los influencers de sneakers que tienes que seguir</h3>
+          <p data-edit>Coleccionistas, reviewers y creadores de contenido que deciden qué zapatillas se agotan. Conoce a los más influyentes del momento.</p>
+          <a class="post-link" href="https://favikon.com/es/blog/top-sneaker-influencers" target="_blank" rel="noopener" data-edit>Leer en Favikon →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="bloque">
+  <div class="contenedor contacto-grid">
+    <div class="contacto-datos">
+      <small data-edit>Contacto</small>
+      <h3 data-edit>¿Hablamos?</h3>
+      <p data-edit>¿Dudas con tu talla, un pedido o quieres que te recomendemos un modelo? Escríbenos y te respondemos en menos de 24 horas.</p>
+      <div class="dato"><i>📍</i><span data-edit>Calle del Deporte 23, 46001 Valencia</span></div>
+      <div class="dato"><i>📞</i><span data-edit>+34 600 000 000</span></div>
+      <div class="dato"><i>✉️</i><span data-edit id="email-tienda">hola@zapasmax.com</span></div>
+      <div class="dato"><i>🕒</i><span data-edit>Lunes a sábado, 10:00 – 20:30</span></div>
+    </div>
+    <form class="formulario" id="formulario">
+      <label>Nombre<input type="text" name="nombre" required placeholder="Tu nombre"></label>
+      <label>Email<input type="email" name="email" required placeholder="tu@email.com"></label>
+      <label>Mensaje<textarea name="mensaje" required placeholder="¿En qué podemos ayudarte?"></textarea></label>
+      <button type="submit" class="btn btn-rojo">Enviar mensaje</button>
+      <div class="aviso-ok" id="aviso-ok">¡Gracias! Se abrirá tu correo para enviarnos el mensaje.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <div class="marca"><span class="marca-nombre">Zapas<span>MAX</span></span></div>
+    <p data-edit>© 2026 ZapasMAX · Tienda ficticia (proyecto escolar) · Imágenes de producto generadas con IA</p>
+  </div>
+</footer>
+
+<!-- Ficha de producto -->
+<div id="ficha" aria-hidden="true">
+  <div class="ficha-caja" role="dialog" aria-label="Ficha de producto">
+    <button class="cerrar" id="ficha-cerrar" aria-label="Cerrar">✕</button>
+    <div class="ficha-galeria"><img id="ficha-img" src="" alt=""><div class="miniaturas" id="miniaturas"></div></div>
+    <div class="ficha-info">
+      <span class="chapa-ficha" id="ficha-chapa"></span>
+      <h3 id="ficha-nombre"></h3>
+      <div class="ficha-precio" id="ficha-precio"></div>
+      <p class="ficha-desc" id="ficha-desc"></p>
+      <p class="ficha-detalle" id="ficha-detalle"></p>
+      <ul class="ficha-lista" id="ficha-lista"></ul>
+      <div class="tit-peq">Elige tu talla</div>
+      <div class="tallas" id="tallas"></div>
+      <div class="aviso-talla">Selecciona una talla para continuar</div>
+      <div class="ficha-compra">
+        <div class="cantidad"><button id="menos" aria-label="Menos">−</button><span id="cant">1</span><button id="mas" aria-label="Más">+</button></div>
+        <button class="btn btn-rojo" id="ficha-anadir">Añadir al carrito</button>
+      </div>
+      <small class="ficha-aviso">Modo edición: cambia aquí el texto largo y las características. Se guarda al cerrar.</small>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div id="carro" aria-hidden="true">
+  <div class="fondo" id="carro-fondo"></div>
+  <aside>
+    <div class="carro-cab"><h3>Tu carrito</h3><button class="cerrar" id="carro-cerrar" aria-label="Cerrar">✕</button></div>
+    <ul id="carro-lista"></ul>
+    <div class="carro-pie" id="carro-pie">
+      <div class="fila-total"><span>Subtotal</span><span id="subtotal">0,00 €</span></div>
+      <div class="fila-total"><span>Envío</span><span id="envio">0,00 €</span></div>
+      <div class="fila-total grande"><span>Total</span><span id="total">0,00 €</span></div>
+      <button class="btn btn-rojo" id="btn-pagar">Finalizar compra</button>
+      <button class="btn btn-borde" id="btn-seguir">Seguir comprando</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Pago ficticio -->
+<div id="pago" aria-hidden="true">
+  <div class="pago-caja" role="dialog" aria-label="Pago">
+    <button class="cerrar" id="pago-cerrar" aria-label="Cerrar">✕</button>
+    <div id="paso-form">
+      <h3>Pago</h3>
+      <div class="demo">⚠️ <b>Pago de demostración.</b> Es una tienda ficticia: no se cobra nada ni se envía ningún dato. Puedes usar una tarjeta inventada, por ejemplo <b>4242 4242 4242 4242</b>.</div>
+      <form id="form-pago" novalidate>
+        <label>Nombre del titular<input id="p-nombre" autocomplete="off" placeholder="Nombre y apellidos"></label>
+        <label>Email<input id="p-email" type="email" autocomplete="off" placeholder="tu@email.com"></label>
+        <label>Número de tarjeta<input id="p-tarjeta" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+        <div class="dos">
+          <label>Caducidad<input id="p-cad" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA"></label>
+          <label>CVV<input id="p-cvv" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="123"></label>
+        </div>
+        <div class="resumen-pago"><span>Total a pagar</span><span id="pago-total">0,00 €</span></div>
+        <button class="btn btn-rojo" type="submit">Pagar ahora</button>
+      </form>
+    </div>
+    <div class="procesando" id="paso-procesando"><div class="spinner"></div><b>Procesando el pago…</b></div>
+    <div class="ok-pago" id="paso-ok">
+      <div class="tick">✓</div>
+      <h3>¡Pago completado!</h3>
+      <p>Gracias por tu compra, <b id="ok-nombre"></b>.</p>
+      <p>Número de pedido: <b id="ok-pedido"></b></p>
+      <p>Importe pagado: <b id="ok-total"></b></p>
+      <p style="font-size:13px;color:#888">(Simulación: no se ha realizado ningún cobro real)</p>
+      <button class="btn btn-rojo" id="ok-cerrar" style="margin-top:14px">Volver a la tienda</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- Herramientas de edición -->
+<div id="barra-edicion" data-ocultar="si">
+  <span class="titulo-barra">✏️ Editor ZapasMAX</span>
+  <button id="btn-modo">Activar edición</button>
+  <label>Rojo <input type="color" id="color-rojo" value="#e10600"></label>
+  <label>Fondo <input type="color" id="color-negro" value="#0d0d0d"></label>
+  <button id="btn-anadir">+ Producto</button>
+  <button id="btn-ocultar">Ocultar barra</button>
+  <button id="btn-guardar" class="principal">💾 Guardar HTML</button>
+</div>
+
+<div id="ventana-img">
+  <div class="ventana">
+    <h4>Cambiar imagen</h4>
+    <input type="url" id="url-img" placeholder="https://...">
+    <small>Pega la dirección de una imagen o sube una foto de tu ordenador:</small>
+    <input type="file" id="archivo-img" accept="image/*">
+    <strong style="font-size:14px">Encuadre (se aplica al momento)</strong>
+    <div class="encuadre" id="encuadre">
+      <button data-pos="left top">↖</button><button data-pos="center top">↑</button><button data-pos="right top">↗</button>
+      <button data-pos="left center">←</button><button data-pos="center center">●</button><button data-pos="right center">→</button>
+      <button data-pos="left bottom">↙</button><button data-pos="center bottom">↓</button><button data-pos="right bottom">↘</button>
+    </div>
+    <div class="fila"><button class="cancelar" id="img-cerrar">Cerrar</button><button class="ok" id="img-aceptar">Aplicar</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const body = document.body, root = document.documentElement;
+  const $ = id => document.getElementById(id);
+  const RESERVA = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#1a1a1a"/><text x="200" y="200" font-family="Arial" font-size="60" text-anchor="middle" fill="#e10600">👟</text><text x="200" y="260" font-family="Arial" font-size="18" text-anchor="middle" fill="#888">Imagen no disponible</text></svg>');
+
+  /* Imágenes: si Drive falla, prueba la otra dirección de Google y después la reserva */
+  function alternativa(src){
+    const m = src.match(/drive\.google\.com\/thumbnail\?id=([^&]+)/);
+    return m ? 'https://lh3.googleusercontent.com/d/' + m[1] + '=w1200' : null;
+  }
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if(img.tagName !== 'IMG' || img.src === RESERVA) return;
+    const alt = !img.dataset.probado && alternativa(img.src);
+    if(alt){ img.dataset.probado = '1'; img.src = alt; } else img.src = RESERVA;
+  }, true);
+
+  const euros = n => n.toFixed(2).replace('.', ',') + ' €';
+  const numero = t => parseFloat(t.replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',', '.')) || 0;
+  function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('ver'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('ver'),1800); }
+  const editando = () => body.classList.contains('editando');
+
+  /* Menú móvil */
+  $('hamburguesa').onclick = () => $('menu').classList.toggle('abierto');
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => $('menu').classList.remove('abierto')));
+
+  /* Filtros del catálogo */
+  $('filtros').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    $('filtros').querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    document.querySelectorAll('.producto').forEach(p => {
+      const n = p.querySelector('h3').textContent;
+      p.classList.toggle('oculto', !!b.dataset.filtro && !n.startsWith(b.dataset.filtro));
+    });
+  });
+
+  /* ---------- Carrito ---------- */
+  let carrito = [];
+  try { carrito = JSON.parse(localStorage.getItem('zapasmax-carrito')) || []; } catch(e) { carrito = []; }
+  function guardarCarrito(){ try { localStorage.setItem('zapasmax-carrito', JSON.stringify(carrito)); } catch(e) {} }
+  function pintarCarrito(){
+    const lista = $('carro-lista');
+    const unidades = carrito.reduce((s,i) => s + i.cant, 0);
+    $('contador').textContent = unidades;
+    if(!carrito.length){
+      lista.innerHTML = '<li class="carro-vacio">🛒<br>Tu carrito está vacío.<br>¡Echa un vistazo al catálogo!</li>';
+      $('btn-pagar').disabled = true;
+    } else {
+      $('btn-pagar').disabled = false;
+      lista.innerHTML = '';
+      carrito.forEach((it, i) => {
+        const li = document.createElement('li'); li.className = 'linea';
+        li.innerHTML = '<img alt=""><div><strong></strong><small></small><div class="mini-cant"><button data-acc="menos">−</button><span></span><button data-acc="mas">+</button></div></div><div><div class="lin-precio"></div><button class="quitar" data-acc="quitar">Quitar</button></div>';
+        li.querySelector('img').src = it.img;
+        li.querySelector('strong').textContent = it.nombre;
+        li.querySelector('small').textContent = 'Talla ' + it.talla + ' · ' + euros(it.precio);
+        li.querySelector('.mini-cant span').textContent = it.cant;
+        li.querySelector('.lin-precio').textContent = euros(it.precio * it.cant);
+        li.dataset.i = i;
+        lista.appendChild(li);
+      });
+    }
+    const sub = carrito.reduce((s,i) => s + i.precio * i.cant, 0);
+    const envio = sub === 0 || sub >= 50 ? 0 : 4.95;
+    $('subtotal').textContent = euros(sub);
+    $('envio').textContent = envio ? euros(envio) : 'Gratis';
+    $('total').textContent = euros(sub + envio);
+    $('pago-total').textContent = euros(sub + envio);
+    guardarCarrito();
+  }
+  $('carro-lista').addEventListener('click', e => {
+    const b = e.target.closest('button[data-acc]'); if(!b) return;
+    const i = +b.closest('.linea').dataset.i, it = carrito[i];
+    if(b.dataset.acc === 'mas') it.cant++;
+    if(b.dataset.acc === 'menos') it.cant--;
+    if(b.dataset.acc === 'quitar' || it.cant < 1) carrito.splice(i, 1);
+    pintarCarrito();
+  });
+  function abrirCarro(){ $('carro').classList.add('abierto'); $('carro').setAttribute('aria-hidden','false'); }
+  function cerrarCarro(){ $('carro').classList.remove('abierto'); $('carro').setAttribute('aria-hidden','true'); }
+  $('carrito').onclick = abrirCarro;
+  $('carro-cerrar').onclick = cerrarCarro;
+  $('carro-fondo').onclick = cerrarCarro;
+  $('btn-seguir').onclick = () => { cerrarCarro(); location.hash = '#catalogo'; };
+  function anadirAlCarrito(item){
+    const igual = carrito.find(i => i.nombre === item.nombre && i.talla === item.talla);
+    if(igual) igual.cant += item.cant; else carrito.push(item);
+    pintarCarrito();
+    $('carrito').classList.remove('salto'); void $('carrito').offsetWidth; $('carrito').classList.add('salto');
+    toast('✔ ' + item.nombre + ' (talla ' + item.talla + ') añadida');
+  }
+
+  /* ---------- Pago ficticio ---------- */
+  function abrirPago(){
+    cerrarCarro();
+    $('paso-form').style.display = ''; $('paso-procesando').style.display = 'none'; $('paso-ok').style.display = 'none';
+    $('pago').classList.add('abierto'); $('pago').setAttribute('aria-hidden','false');
+  }
+  function cerrarPago(){ $('pago').classList.remove('abierto'); $('pago').setAttribute('aria-hidden','true'); $('form-pago').reset(); }
+  $('btn-pagar').onclick = abrirPago;
+  $('pago-cerrar').onclick = cerrarPago;
+  $('ok-cerrar').onclick = cerrarPago;
+  $('p-tarjeta').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 '); });
+  $('p-cad').addEventListener('input', e => { let v = e.target.value.replace(/\D/g,'').slice(0,4); if(v.length > 2) v = v.slice(0,2) + '/' + v.slice(2); e.target.value = v; });
+  $('p-cvv').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,3); });
+  $('form-pago').addEventListener('submit', e => {
+    e.preventDefault();
+    const campos = {
+      'p-nombre': v => v.trim().length > 1,
+      'p-email': v => /\S+@\S+\.\S+/.test(v),
+      'p-tarjeta': v => v.replace(/\D/g,'').length >= 12,
+      'p-cad': v => /^\d{2}\/\d{2}$/.test(v),
+      'p-cvv': v => /^\d{3}$/.test(v)
+    };
+    let ok = true;
+    for(const id in campos){ const bien = campos[id]($(id).value); $(id).classList.toggle('mal', !bien); if(!bien) ok = false; }
+    if(!ok){ toast('Revisa los campos marcados en rojo'); return; }
+    const nombre = $('p-nombre').value.trim(), total = $('pago-total').textContent;
+    $('paso-form').style.display = 'none'; $('paso-procesando').style.display = 'block';
+    setTimeout(() => {
+      $('paso-procesando').style.display = 'none'; $('paso-ok').style.display = 'block';
+      $('ok-nombre').textContent = nombre.split(' ')[0];
+      $('ok-pedido').textContent = 'ZM-' + Date.now().toString().slice(-6);
+      $('ok-total').textContent = total;
+      $('form-pago').reset();
+      carrito = []; pintarCarrito();
+    }, 1600);
+  });
+
+  /* ---------- Ficha de producto ---------- */
+  let tarjeta = null, cantidad = 1;
+  function abrirFicha(card){
+    tarjeta = card;
+    const img = card.querySelector('.producto-img img');
+    const fotos = (card.dataset.galeria || '').split('|').filter(Boolean);
+    if(!fotos.length) fotos.push(img.getAttribute('src'));
+    const grande = $('ficha-img');
+    grande.removeAttribute('data-probado'); grande.src = img.src; grande.alt = img.alt;
+    const minis = $('miniaturas'); minis.innerHTML = '';
+    if(fotos.length > 1) fotos.forEach((f, i) => {
+      const m = document.createElement('img'); m.src = f; m.alt = 'Vista ' + (i+1);
+      if(i === 0) m.classList.add('sel');
+      m.onclick = () => { grande.removeAttribute('data-probado'); grande.src = m.src; minis.querySelectorAll('img').forEach(x => x.classList.toggle('sel', x === m)); };
+      minis.appendChild(m);
+    });
+    $('ficha-nombre').textContent = card.querySelector('h3').textContent;
+    $('ficha-precio').textContent = card.querySelector('.precio').textContent;
+    $('ficha-desc').textContent = card.querySelector('.producto-info > p').textContent;
+    const chapa = card.querySelector('.chapa'); $('ficha-chapa').textContent = chapa ? chapa.textContent : '';
+    let det = card.querySelector('.producto-detalle');
+    if(!det){
+      det = document.createElement('div'); det.className = 'producto-detalle'; det.hidden = true;
+      det.innerHTML = '<p data-edit class="det-texto">Describe aquí la zapatilla con más detalle.</p><ul data-edit class="det-lista"><li>Uso: </li><li>Color: </li></ul>';
+      card.appendChild(det);
+    }
+    $('ficha-detalle').innerHTML = det.querySelector('.det-texto').innerHTML;
+    $('ficha-lista').innerHTML = det.querySelector('.det-lista').innerHTML;
+    ['ficha-detalle','ficha-lista'].forEach(id => editando() ? $(id).setAttribute('contenteditable','true') : $(id).removeAttribute('contenteditable'));
+    const tallas = $('tallas'); tallas.innerHTML = ''; tallas.classList.remove('error');
+    for(let t = 36; t <= 46; t++){
+      const b = document.createElement('button'); b.textContent = t;
+      b.onclick = () => { tallas.classList.remove('error'); tallas.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); };
+      tallas.appendChild(b);
+    }
+    cantidad = 1; $('cant').textContent = 1;
+    $('ficha').classList.add('abierta'); $('ficha').setAttribute('aria-hidden','false');
+    body.style.overflow = 'hidden';
+  }
+  function cerrarFicha(){
+    if(tarjeta && editando()){
+      const det = tarjeta.querySelector('.producto-detalle');
+      det.querySelector('.det-texto').innerHTML = $('ficha-detalle').innerHTML;
+      det.querySelector('.det-lista').innerHTML = $('ficha-lista').innerHTML;
+    }
+    $('ficha').classList.remove('abierta'); $('ficha').setAttribute('aria-hidden','true');
+    body.style.overflow = ''; tarjeta = null;
+  }
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.producto'); if(!card) return;
+    if(e.target.closest('.ficha-btn')){ abrirFicha(card); return; }
+    if(editando() || e.target.closest('.borrar-producto')) return;
+    abrirFicha(card);
+  });
+  $('ficha-cerrar').onclick = cerrarFicha;
+  $('ficha').addEventListener('click', e => { if(e.target === $('ficha')) cerrarFicha(); });
+  document.addEventListener('keydown', e => {
+    if(e.key !== 'Escape') return;
+    if($('pago').classList.contains('abierto')) cerrarPago();
+    else if($('ficha').classList.contains('abierta')) cerrarFicha();
+    else cerrarCarro();
+  });
+  $('menos').onclick = () => { cantidad = Math.max(1, cantidad - 1); $('cant').textContent = cantidad; };
+  $('mas').onclick = () => { cantidad = Math.min(10, cantidad + 1); $('cant').textContent = cantidad; };
+  $('ficha-anadir').onclick = () => {
+    const sel = $('tallas').querySelector('.sel');
+    if(!sel){ $('tallas').classList.add('error'); return; }
+    anadirAlCarrito({
+      nombre: $('ficha-nombre').textContent,
+      precio: numero($('ficha-precio').textContent),
+      talla: sel.textContent, cant: cantidad,
+      img: tarjeta.querySelector('.producto-img img').src
+    });
+    cerrarFicha();
+  };
+
+  /* Formulario de contacto */
+  $('formulario').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, destino = $('email-tienda').textContent.trim();
+    $('aviso-ok').style.display = 'block';
+    window.location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent('Mensaje web de ' + f.nombre.value) + '&body=' + encodeURIComponent(f.mensaje.value + '\n\n— ' + f.nombre.value + ' (' + f.email.value + ')');
+    f.reset();
+  });
+
+  /* ---------- Modo edición ---------- */
+  const btnModo = $('btn-modo');
+  function setEdicion(on){
+    body.classList.toggle('editando', on);
+    document.querySelectorAll('[data-edit]').forEach(el => on ? el.setAttribute('contenteditable','true') : el.removeAttribute('contenteditable'));
+    btnModo.textContent = on ? '✔ Edición activa' : 'Activar edición';
+    btnModo.classList.toggle('activo', on);
+  }
+  btnModo.onclick = () => setEdicion(!editando());
+  document.addEventListener('click', e => {
+    if(editando() && e.target.closest('a[data-edit], .marca, .post-link')) e.preventDefault();
+  }, true);
+  document.addEventListener('dblclick', e => {
+    const a = e.target.closest('.post-link');
+    if(a && editando()){ const n = prompt('Dirección (URL) a la que lleva este enlace:', a.href); if(n) a.href = n.trim(); }
+  });
+  document.addEventListener('paste', e => {
+    if(e.target.closest && e.target.closest('[contenteditable]')){
+      e.preventDefault();
+      document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text'));
+    }
+  });
+
+  /* Colores */
+  const cRojo = $('color-rojo'), cNegro = $('color-negro');
+  cRojo.oninput = () => {
+    root.style.setProperty('--rojo', cRojo.value);
+    document.querySelectorAll('.marca svg [data-rojo], .marca svg [fill="#e10600"], .marca svg [stroke="#e10600"]').forEach(el => {
+      el.dataset.rojo = '';
+      if(el.hasAttribute('fill') && el.tagName !== 'g') el.setAttribute('fill', cRojo.value); else el.setAttribute('stroke', cRojo.value);
+    });
+  };
+  cNegro.oninput = () => root.style.setProperty('--negro', cNegro.value);
+
+  /* Cambiar imágenes */
+  const ventana = $('ventana-img'), urlImg = $('url-img'), archivoImg = $('archivo-img'), encuadre = $('encuadre');
+  let imgActual = null;
+  function marcarEncuadre(){ const pos = imgActual.style.objectPosition || 'center center'; encuadre.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.pos === pos)); }
+  document.addEventListener('click', e => {
+    const img = e.target.closest('img[data-img]');
+    if(img && editando()){
+      imgActual = img; urlImg.value = img.src.startsWith('data:') ? '' : img.src; archivoImg.value = '';
+      marcarEncuadre(); ventana.classList.add('abierta');
+    }
+  });
+  encuadre.addEventListener('click', e => { const b = e.target.closest('button'); if(!b || !imgActual) return; imgActual.style.objectPosition = b.dataset.pos; marcarEncuadre(); });
+  $('img-cerrar').onclick = () => ventana.classList.remove('abierta');
+  function ponerImagen(src){
+    imgActual.removeAttribute('data-probado'); imgActual.src = src;
+    const card = imgActual.closest('.producto');
+    if(card && card.querySelector('.producto-img img') === imgActual){
+      const fotos = (card.dataset.galeria || '').split('|').filter(Boolean);
+      fotos[0] = src; card.dataset.galeria = fotos.join('|');
+    }
+    ventana.classList.remove('abierta');
+  }
+  $('img-aceptar').onclick = () => {
+    if(!imgActual) return;
+    const f = archivoImg.files[0];
+    if(f){ const r = new FileReader(); r.onload = () => ponerImagen(r.result); r.readAsDataURL(f); }
+    else if(urlImg.value.trim() && urlImg.value.trim() !== imgActual.src) ponerImagen(urlImg.value.trim());
+    else ventana.classList.remove('abierta');
+  };
+
+  /* Añadir / borrar productos */
+  document.addEventListener('click', e => {
+    if(e.target.classList.contains('borrar-producto') && confirm('¿Eliminar este producto?')) e.target.closest('.producto').remove();
+  });
+  $('btn-anadir').onclick = () => {
+    const art = document.createElement('article');
+    art.className = 'producto'; art.dataset.galeria = '';
+    art.innerHTML = '<button class="borrar-producto" title="Eliminar producto">✕</button><button class="ficha-btn" title="Editar la ficha">📝 Ficha</button>' +
+      '<div class="producto-img"><img data-img src="' + RESERVA + '" alt="Nuevo producto"></div>' +
+      '<div class="producto-info"><h3 data-edit>Nuevo modelo</h3><p data-edit>Escribe aquí la descripción de la zapatilla.</p>' +
+      '<div class="producto-pie"><span class="precio" data-edit>0,00 €</span><button class="anadir">Comprar</button></div></div>';
+    $('productos').appendChild(art);
+    setEdicion(true);
+    art.scrollIntoView({behavior:'smooth', block:'center'});
+  };
+
+  /* Ocultar barra en el archivo guardado (Ctrl+E la vuelve a mostrar) */
+  const barra = $('barra-edicion');
+  $('btn-ocultar').onclick = () => {
+    const si = barra.dataset.ocultarAlGuardar === 'si';
+    barra.dataset.ocultarAlGuardar = si ? 'no' : 'si';
+    $('btn-ocultar').textContent = si ? 'Ocultar barra' : '✔ Se ocultará al guardar';
+  };
+  if(barra.dataset.ocultar === 'si'){ barra.style.display = 'none'; body.style.paddingBottom = '0'; }
+  document.addEventListener('keydown', e => {
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e'){ e.preventDefault(); barra.style.display = 'flex'; body.style.paddingBottom = '70px'; }
+  });
+
+  /* Guardar HTML */
+  $('btn-guardar').onclick = () => {
+    const estaba = editando();
+    setEdicion(false);
+    const copia = root.cloneNode(true);
+    setEdicion(estaba);
+    const q = s => copia.querySelector(s);
+    q('body').classList.remove('editando'); q('body').removeAttribute('style');
+    copia.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    copia.querySelectorAll('[data-probado]').forEach(el => el.removeAttribute('data-probado'));
+    ['#ventana-img','#ficha'].forEach(s => q(s).classList.remove('abierta'));
+    ['#carro','#pago'].forEach(s => q(s).classList.remove('abierto'));
+    q('#menu').classList.remove('abierto');
+    q('#ficha-img').setAttribute('src',''); q('#miniaturas').innerHTML = ''; q('#carro-lista').innerHTML = '';
+    q('#contador').textContent = '0'; q('#aviso-ok').removeAttribute('style'); q('#toast').className = '';
+    copia.querySelectorAll('.producto.oculto').forEach(p => p.classList.remove('oculto'));
+    copia.querySelectorAll('#filtros button').forEach((b,i) => b.classList.toggle('sel', i === 0));
+    const b = q('#barra-edicion');
+    b.dataset.ocultar = barra.dataset.ocultarAlGuardar === 'si' ? 'si' : 'no';
+    b.removeAttribute('style'); delete b.dataset.ocultarAlGuardar;
+    q('#btn-ocultar').textContent = 'Ocultar barra';
+    q('#color-rojo').setAttribute('value', cRojo.value); q('#color-negro').setAttribute('value', cNegro.value);
+    const blob = new Blob(['<!DOCTYPE html>\n' + copia.outerHTML], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'zapasmax.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  pintarCarrito();
+})();
+</script>
+</body>
+</html>
